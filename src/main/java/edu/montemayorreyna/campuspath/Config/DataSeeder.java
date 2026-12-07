@@ -50,6 +50,7 @@ public class DataSeeder implements ApplicationRunner {
         backfillMapKeys();
         backfillIssueTypes();
         fixBuildingNames();
+        fixBuildingFloors();
         addCampusDirectoryPlaces();
     }
 
@@ -117,6 +118,20 @@ public class DataSeeder implements ApplicationRunner {
         for (Location l : locationRepository.findAll()) {
             String fixed = fixes.get(l.getDescription());
             if (fixed != null) l.setDescription(fixed);
+        }
+    }
+
+    // SAL has 4 floors and GLE has 8 (the first sample data said 3 and 4).
+    // Only descriptions that still match the old sample data are changed.
+    private void fixBuildingFloors() {
+        Map<String, String> fixes = Map.of(
+                "East-wing academic building beside ACAD BLDG (Floors 1 to 4)",
+                "East-wing academic building beside ACAD BLDG (Floors 1 to 8)",
+                "Northwest academic and laboratory building near GYM and P.E AREA (Floors 1 to 3)",
+                "Northwest academic and laboratory building near GYM and P.E AREA (Floors 1 to 4)");
+        for (Building b : buildingRepository.findAll()) {
+            String fixed = fixes.get(b.getDescription());
+            if (fixed != null) b.setDescription(fixed);
         }
     }
 
@@ -200,13 +215,13 @@ public class DataSeeder implements ApplicationRunner {
         String[][] buildings = {
                 {"NGE BLDG", "Houses Wildcat Innovation Play Lab, CCS Faculty Office, and NGE Classrooms (Floors 1 to 3)"},
                 {"RTL BLDG", "Main quadrangle building housing FAO, ETO, OAS, GDNC/TEST, and classrooms (Floors 1 to 4)"},
-                {"GLE BLDG", "East-wing academic building beside ACAD BLDG (Floors 1 to 4)"},
+                {"GLE BLDG", "East-wing academic building beside ACAD BLDG (Floors 1 to 8)"},
                 {"ACAD BLDG", "Main academic lecture building on the east side of campus (Floors 1 to 4)"},
                 {"LRAC", "Central Learning Resource and Activity Center (Floors 1 to 3)"},
                 {"G-PHYSLAB", "Physics laboratory building adjacent to LRAC (Floors 1 to 2)"},
                 {"ALLIED BLDG", "West-wing academic and laboratory building (Floors 1 to 3)"},
                 {"LINK", "Connecting hallway linking west-wing buildings to SAL BLDG (Floor 1)"},
-                {"SAL BLDG", "Northwest academic and laboratory building near GYM and P.E AREA (Floors 1 to 3)"},
+                {"SAL BLDG", "Northwest academic and laboratory building near GYM and P.E AREA (Floors 1 to 4)"},
                 {"P.E AREA", "Outdoor Physical Education court and activity area"},
                 {"GYM", "Main indoor gymnasium and sports complex (Floors 1 to 2)"},
                 {"ELEM BLDG", "Elementary school building at the north end of campus (Floors 1 to 3)"},

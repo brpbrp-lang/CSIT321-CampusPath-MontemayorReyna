@@ -46,7 +46,7 @@ window.CampusMap = (() => {
         bldg('dressing', 'B21', 'PE ROOM', 'Physical Education Dressing Room', 420, 262, 50, 40, { kind: 'facility', subtitle: 'B21' }),
         bldg('mining', 'B10', 'MINING', 'Mining Engineering Building', 300, 312, 90, 55),
         bldg('mech', 'B8', 'MECHANICAL', 'Mechanical Engineering Building', 300, 377, 90, 120),
-        bldg('sal', 'B9', 'SAL BLDG', 'Don Simplicio A. Lizares Sr. Building', 420, 312, 50, 260, { floors: [1, 2, 3] }),
+        bldg('sal', 'B9', 'SAL BLDG', 'Don Simplicio A. Lizares Sr. Building', 420, 312, 50, 260, { floors: [1, 2, 3, 4] }),
         bldg('chem', 'B7', 'CHEMICAL', 'Chemical Engineering Building', 300, 507, 90, 80),
         bldg('power', 'B7a', 'POWER HOUSE', 'Electrical Power House', 300, 597, 90, 40, { kind: 'context', subtitle: 'B7a' }),
         bldg('lecture', 'B20', 'LECTURE', 'Lecture Rooms', 420, 585, 55, 55, { subtitle: 'B20' }),
@@ -68,7 +68,7 @@ window.CampusMap = (() => {
         }),
         // East side and the front gate (N. Bacalso Avenue)
         bldg('acad', 'B17', 'ACAD BLDG', 'New Academic Building', 930, 290, 170, 60, { floors: [1, 2, 3, 4] }),
-        bldg('gle', 'B34', 'GLE BLDG', 'Gregorio L. Escario Building', 950, 430, 75, 200, { floors: [1, 2, 3, 4] }),
+        bldg('gle', 'B34', 'GLE BLDG', 'Gregorio L. Escario Building', 950, 430, 75, 200, { floors: [1, 2, 3, 4, 5, 6, 7, 8] }),
         bldg('nge', 'B1', 'NGE BLDG', 'Dr. Nicolas G. Escario Sr. Building', 930, 780, 110, 95, {
             floors: [1, 2, 3], subtitle: 'B1 • CCS • Dept. of IT',
             style: { roof: '#991b1b', wallFront: '#7f1d1d', wallSide: '#5c0000', textColor: '#ffffff' }

@@ -47,13 +47,13 @@ INSERT INTO Departments (department_name, description) VALUES
 INSERT INTO Building (building_name, description, location_id) VALUES
 ('NGE BLDG', 'Houses Wildcat Innovation Play Lab, CCS Faculty Office, and NGE Classrooms (Floors 1 to 3)', 1),
 ('RTL BLDG', 'Main quadrangle building housing FAO, ETO, OAS, GDNC/TEST, and classrooms (Floors 1 to 4)', 2),
-('GLE BLDG', 'East-wing academic building beside ACAD BLDG (Floors 1 to 4)', 3),
+('GLE BLDG', 'East-wing academic building beside ACAD BLDG (Floors 1 to 8)', 3),
 ('ACAD BLDG', 'Main academic lecture building on the east side of campus (Floors 1 to 4)', 4),
 ('LRAC', 'Central Learning Resource and Activity Center (Floors 1 to 3)', 5),
 ('G-PHYSLAB', 'Physics laboratory building adjacent to LRAC (Floors 1 to 2)', 6),
 ('ALLIED BLDG', 'West-wing academic and laboratory building (Floors 1 to 3)', 7),
 ('LINK', 'Connecting hallway linking west-wing buildings to SAL BLDG (Floor 1)', 8),
-('SAL BLDG', 'Northwest academic and laboratory building near GYM and P.E AREA (Floors 1 to 3)', 9),
+('SAL BLDG', 'Northwest academic and laboratory building near GYM and P.E AREA (Floors 1 to 4)', 9),
 ('P.E AREA', 'Outdoor Physical Education court and activity area', 10),
 ('GYM', 'Main indoor gymnasium and sports complex (Floors 1 to 2)', 11),
 ('ELEM BLDG', 'Elementary school building at the north end of campus (Floors 1 to 3)', 12);
@@ -89,7 +89,7 @@ INSERT INTO Rooms (building_id, department_id, room_number, room_name, floor) VA
 (2, 3, 'RTL-301', 'CMBA Faculty & Seminar Room 301', 3),
 (2, 3, 'RTL-401', 'RTL Case Study Room 401', 4),
 
--- GLE BLDG (building_id = 3, Floors 1 to 4)
+-- GLE BLDG (building_id = 3, Floors 1 to 8)
 (3, 5, 'GLE-101', 'GLE Engineering Room 101', 1),
 (3, 5, 'GLE-201', 'GLE Drafting Studio 201', 2),
 (3, 5, 'GLE-301', 'GLE Architecture Studio 301', 3),
@@ -115,7 +115,7 @@ INSERT INTO Rooms (building_id, department_id, room_number, room_name, floor) VA
 (7, 2, 'ALLIED-201', 'Allied Health Lecture Room 201', 2),
 (7, 2, 'ALLIED-301', 'Clinical Simulation Ward 301', 3),
 
--- SAL BLDG (building_id = 9, Floors 1 to 3)
+-- SAL BLDG (building_id = 9, Floors 1 to 4)
 (9, 4, 'SAL-101', 'General Chemistry Laboratory 101', 1),
 (9, 4, 'SAL-201', 'Biology & Microbiology Laboratory 201', 2),
 (9, 4, 'SAL-301', 'Natural Sciences Lecture Room 301', 3),
