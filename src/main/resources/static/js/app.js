@@ -249,7 +249,7 @@
                     </span>
                 </a>
                 <div class="result-actions">
-                    <a class="mini-btn outline" href="${detailsHref(item)}">View Location</a>
+                    <a class="mini-btn outline" href="${detailsHref(item)}">View location</a>
                     ${dir ? `<a class="mini-btn gold" href="${dir}">${icon('nav')} Directions</a>` : ''}
                 </div>
             </div>`;
@@ -512,10 +512,10 @@
                         <span><strong>NGE Building</strong>CCS • Dept. of IT</span>
                     </div>
                 </div>
-                <h1>Welcome to<br>CampusPath</h1>
+                <h1>Every room at CIT-U,<br>one tap away</h1>
                 <p>Find classrooms, buildings, departments, and other locations around CIT-U with ease.</p>
                 <div class="btn-row">
-                    <button class="btn btn-gold" type="button" data-start>Get Started ${icon('chev')}</button>
+                    <button class="btn btn-gold" type="button" data-start>Get started ${icon('chev')}</button>
                     <button class="center-link" type="button" data-start>Skip</button>
                 </div>
             </div>`;
@@ -549,23 +549,19 @@
     }
 
     screens.home = () => {
-        const hour = new Date().getHours();
-        const greet = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
-        const name = S.user ? `, ${esc(firstName(S.user.name))}` : '';
         screenEl.innerHTML = `
             <section class="hero">
                 <div class="hero-top">
                     <div>
-                        <p class="greet">${greet}${name}! 👋</p>
                         <h1>Where do you want to go?</h1>
                     </div>
                     <a class="avatar-sm" href="#/profile" aria-label="Profile">${S.user ? esc(initials(S.user.name)) : icon('user')}</a>
                 </div>
-                <a class="searchbox" href="#/search">${icon('search')}<span>Search classrooms, buildings, departments…</span></a>
+                <a class="searchbox" href="#/search">${icon('search')}<span>Search rooms and buildings</span></a>
             </section>
             <div class="page" style="padding-top:0">
                 <section class="section">
-                    <div class="section-head"><h2 class="section-title">Quick Actions</h2></div>
+                    <div class="section-head"><h2 class="section-title">Quick actions</h2></div>
                     <div class="quick-grid">
                         <a class="quick map" href="#/map">${icon('map')}Map</a>
                         <a class="quick search" href="#/search">${icon('search')}Search</a>
@@ -575,7 +571,7 @@
                 </section>
                 <section class="section">
                     <div class="section-head">
-                        <h2 class="section-title">Popular Locations</h2>
+                        <h2 class="section-title">Popular locations</h2>
                         <a class="link-btn" href="#/results?cat=all">See all</a>
                     </div>
                     <div class="list">${S.loaded ? popularItems().map(i => itemRow(i)).join('') : (S.loadFailed ? emptyState('info', 'No connection', "Locations couldn't be loaded.") : spinner)}</div>
@@ -629,19 +625,19 @@
     screens.search = () => {
         const recents = recentSearches();
         screenEl.innerHTML = `
-            ${topbar('Search Location')}
+            ${topbar('Search location')}
             <div class="page">
                 <form class="searchbox" id="searchForm" role="search">
                     ${icon('search')}
                     <input id="searchInput" type="search" enterkeyhint="search" placeholder="Search buildings, rooms, offices…" aria-label="Search" autocomplete="off">
                 </form>
                 <section class="section">
-                    <div class="section-head"><h2 class="section-title">Browse Categories</h2></div>
+                    <div class="section-head"><h2 class="section-title">Browse categories</h2></div>
                     <div class="pills">${CATEGORIES.map(c => `<a class="pill" href="#/results?cat=${c.key}">${c.label}</a>`).join('')}</div>
                 </section>
                 <section class="section">
                     <div class="section-head">
-                        <h2 class="section-title">Recent Searches</h2>
+                        <h2 class="section-title">Recent searches</h2>
                         ${recents.length ? '<button class="link-btn" type="button" id="clearRecents">Clear</button>' : ''}
                     </div>
                     <div class="list">
@@ -673,8 +669,8 @@
     screens.results = async ({ query }, token) => {
         const q = (query.get('q') || '').trim();
         const cat = query.get('cat');
-        const title = q ? `“${q}”` : cat === 'all' ? 'All Locations' : (CATEGORIES.find(c => c.key === cat)?.label || 'Results');
-        screenEl.innerHTML = `${topbar('Search Results', '#/search')}<div class="page"><p class="muted" id="resultsMeta">${esc(title)}</p><div class="list" id="resultsList">${spinner}</div></div>`;
+        const title = q ? `“${q}”` : cat === 'all' ? 'All locations' : (CATEGORIES.find(c => c.key === cat)?.label || 'Results');
+        screenEl.innerHTML = `${topbar('Search results', '#/search')}<div class="page"><p class="muted" id="resultsMeta">${esc(title)}</p><div class="list" id="resultsList">${spinner}</div></div>`;
 
         let items = [];
         if (q) {
@@ -711,7 +707,7 @@
         const [kind, idText] = parts;
         const id = Number(idText);
         if (!S.loaded) {
-            screenEl.innerHTML = `${topbar('Location Details')}${S.loadFailed ? emptyState('info', 'No connection', "Couldn't load this location.") : spinner}`;
+            screenEl.innerHTML = `${topbar('Location details')}${S.loadFailed ? emptyState('info', 'No connection', "Couldn't load this location.") : spinner}`;
             if (!S.loadFailed) loadData().then(() => currentRoute().name === 'details' && render());
             return;
         }
@@ -763,7 +759,7 @@
         }
 
         if (!item) {
-            screenEl.innerHTML = `${topbar('Location Details')}${emptyState('search', 'Location not found', 'It may have been removed.', '<a class="btn btn-outline" href="#/search">Search again</a>')}`;
+            screenEl.innerHTML = `${topbar('Location details')}${emptyState('search', 'Location not found', 'It may have been removed.', '<a class="btn btn-outline" href="#/search">Search again</a>')}`;
             return;
         }
 
@@ -772,7 +768,7 @@
         const dir = directionsHref(item);
 
         screenEl.innerHTML = `
-            ${topbar('Location Details')}
+            ${topbar('Location details')}
             <div class="page">
                 <div class="detail-head">
                     <span class="icon-box">${icon(CAT_ICON[item.cat])}</span>
@@ -780,9 +776,9 @@
                 </div>
                 ${nodeKey ? '<div class="map-host mini section" id="detailMap"></div>' : ''}
                 <div class="card info-card section">
-                    <h3>LOCATION INFORMATION</h3>
+                    <h3>Location information</h3>
                     ${rows.map(([k, v]) => `<div class="info-row"><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join('')}
-                    ${description ? `<h3>DESCRIPTION</h3><p class="prose">${esc(description)}</p>` : ''}
+                    ${description ? `<h3>Description</h3><p class="prose">${esc(description)}</p>` : ''}
                 </div>
                 <div class="btn-row section">
                     ${dir ? `<a class="btn btn-gold" href="${dir}">${icon('nav')} Get Directions</a>` : ''}
@@ -821,11 +817,11 @@
             <div class="page">
                 <div class="card route-card">
                     <div class="route-line"><span class="dot from"></span>
-                        <label class="grow" style="flex:1"><small>FROM</small><select class="select" id="fromSel" aria-label="Starting point">${options(from, 'Choose starting point')}</select></label>
+                        <label class="grow" style="flex:1"><small>From</small><select class="select" id="fromSel" aria-label="Starting point">${options(from, 'Choose starting point')}</select></label>
                     </div>
                     <button class="swap" type="button" id="swapBtn">${icon('swap')} Swap</button>
                     <div class="route-line"><span class="dot to"></span>
-                        <label class="grow" style="flex:1"><small>TO</small><select class="select" id="toSel" aria-label="Destination">${options(to, 'Choose destination')}</select></label>
+                        <label class="grow" style="flex:1"><small>To</small><select class="select" id="toSel" aria-label="Destination">${options(to, 'Choose destination')}</select></label>
                     </div>
                 </div>
                 <div id="routeOut"></div>
@@ -883,7 +879,7 @@
                 <div class="card stat"><strong id="timeOut">—</strong><span>Walk</span></div>
             </div>
             <section class="section">
-                <div class="section-head"><h2 class="section-title">Walking Directions</h2></div>
+                <div class="section-head"><h2 class="section-title">Walking directions</h2></div>
                 <ol class="steps card" id="stepsOut"></ol>
             </section>
             <div class="section"><a class="btn btn-gold" href="#/navigate">${icon('nav')} Start Navigation</a></div>`;
@@ -949,16 +945,16 @@
     screens.report = async ({ query }, token) => {
         if (!S.user) {
             screenEl.innerHTML = `
-                ${topbar('Report Incorrect Information')}
+                ${topbar('Report incorrect information')}
                 <div class="page">${emptyState('flag', 'Sign in to send a report', 'Reports go to the CampusPath administrators, so we need to know who sent them.',
-                    `<a class="btn btn-gold" href="#/login?next=${encodeURIComponent(location.hash)}">Sign In</a>`)}</div>`;
+                    `<a class="btn btn-gold" href="#/login?next=${encodeURIComponent(location.hash)}">Sign in</a>`)}</div>`;
             return;
         }
         if (!S.loaded) await loadData();
         if (token !== renderToken) return;
         const pre = query.get('loc') || '';
         screenEl.innerHTML = `
-            ${topbar('Report Incorrect Information')}
+            ${topbar('Report incorrect information')}
             <div class="page">
                 <p class="muted">Help us keep campus information accurate.</p>
                 <form id="reportForm" novalidate>
@@ -967,7 +963,7 @@
                             <option value="">Select a location</option>
                             ${sortedLocations().map(l => `<option value="${l.locationId}" ${String(l.locationId) === pre ? 'selected' : ''}>${esc(l.name)}</option>`).join('')}
                         </select></div>
-                    <div class="field"><label for="repType">Issue Type</label>
+                    <div class="field"><label for="repType">Issue type</label>
                         <select class="select" id="repType" required>
                             <option value="">Select issue type</option>
                             ${ISSUE_TYPES.map(t => `<option>${esc(t)}</option>`).join('')}
@@ -975,7 +971,7 @@
                     <div class="field"><label for="repText">Description</label>
                         <textarea class="textarea" id="repText" maxlength="255" placeholder="What is wrong or missing? e.g. Room 203 moved to the 3rd floor." required></textarea></div>
                     <div id="repError" class="form-error" hidden></div>
-                    <button class="btn btn-gold" type="submit" id="repSubmit">Submit Report</button>
+                    <button class="btn btn-gold" type="submit" id="repSubmit">Submit report</button>
                 </form>
             </div>`;
         $('#reportForm').addEventListener('submit', async (e) => {
@@ -1003,11 +999,11 @@
         screenEl.innerHTML = `
             <div class="success">
                 <div class="check">${icon('check')}</div>
-                <h1>Report Submitted</h1>
+                <h1>Report submitted</h1>
                 <p>Thank you! Your report has been submitted and will be reviewed by the administrator.</p>
                 <div class="btn-row" style="width:100%;max-width:340px">
                     <a class="btn btn-gold" href="#/home">Back to Home</a>
-                    <a class="btn btn-outline" href="#/my-reports">View My Reports</a>
+                    <a class="btn btn-outline" href="#/my-reports">View my reports</a>
                 </div>
             </div>`;
     };
@@ -1017,7 +1013,7 @@
         const u = S.user;
         screenEl.innerHTML = `
             <div class="page">
-                <h1 style="font-size:22px;margin:4px 0 16px">My Profile</h1>
+                <h1 style="font-size:22px;margin:4px 0 16px">My profile</h1>
                 <div class="profile-card">
                     <div class="avatar">${u ? esc(initials(u.name)) : icon('user')}</div>
                     <div>
@@ -1025,12 +1021,12 @@
                         <span class="chip">${u ? esc((u.role || 'Student').charAt(0) + (u.role || 'student').slice(1).toLowerCase()) : 'Not signed in'}</span>
                     </div>
                 </div>
-                ${u ? '' : '<div class="section"><a class="btn btn-gold" href="#/login?next=%23%2Fprofile">Sign In</a></div>'}
+                ${u ? '' : '<div class="section"><a class="btn btn-gold" href="#/login?next=%23%2Fprofile">Sign in</a></div>'}
                 <div class="list section">
                     ${u ? `
-                        <a class="list-item" href="#/history"><span class="icon-box">${icon('clock')}</span><span class="grow"><span class="title">Recent Locations</span><span class="sub" id="histCount">Your past directions</span></span><span class="chev">${icon('chev')}</span></a>
-                        <a class="list-item" href="#/my-reports"><span class="icon-box">${icon('flag')}</span><span class="grow"><span class="title">Report History</span><span class="sub" id="repCount">Reports you sent</span></span><span class="chev">${icon('chev')}</span></a>
-                        ${isAdmin() ? `<a class="list-item" href="#/admin"><span class="icon-box cat-office">${icon('grid')}</span><span class="grow"><span class="title">Admin Dashboard</span><span class="sub">Manage locations and reports</span></span><span class="chev">${icon('chev')}</span></a>` : ''}
+                        <a class="list-item" href="#/history"><span class="icon-box">${icon('clock')}</span><span class="grow"><span class="title">Recent locations</span><span class="sub" id="histCount">Your past directions</span></span><span class="chev">${icon('chev')}</span></a>
+                        <a class="list-item" href="#/my-reports"><span class="icon-box">${icon('flag')}</span><span class="grow"><span class="title">Report history</span><span class="sub" id="repCount">Reports you sent</span></span><span class="chev">${icon('chev')}</span></a>
+                        ${isAdmin() ? `<a class="list-item" href="#/admin"><span class="icon-box cat-office">${icon('grid')}</span><span class="grow"><span class="title">Admin dashboard</span><span class="sub">Manage locations and reports</span></span><span class="chev">${icon('chev')}</span></a>` : ''}
                     ` : ''}
                     <button class="list-item" type="button" id="aboutBtn"><span class="icon-box">${icon('info')}</span><span class="grow"><span class="title">About CampusPath</span><span class="sub">Version 1.0.0 • CSIT321</span></span><span class="chev">${icon('chev')}</span></button>
                 </div>
@@ -1051,7 +1047,7 @@
 
     screens.history = async (_, token) => {
         if (!S.user) { go('#/login?next=%23%2Fhistory', true); return; }
-        screenEl.innerHTML = `${topbar('Recent Locations', '#/profile')}<div class="page"><div class="list" id="histList">${spinner}</div></div>`;
+        screenEl.innerHTML = `${topbar('Recent locations', '#/profile')}<div class="page"><div class="list" id="histList">${spinner}</div></div>`;
         try {
             const list = await api(`/navigation/history/${S.user.userId}`);
             if (token !== renderToken) return;
@@ -1061,7 +1057,7 @@
                     <span class="grow"><span class="title">${esc(h.destination?.name || 'Destination')}</span>
                     <span class="sub">From ${esc(h.location?.name || '—')} • ${esc(formatDate(h.requestDate))}</span></span>
                     <span class="chev">${icon('chev')}</span>
-                </a>`).join('') : emptyState('clock', 'No trips yet', 'Directions you look up will appear here.', '<a class="btn btn-gold" href="#/directions">Get Directions</a>');
+                </a>`).join('') : emptyState('clock', 'No trips yet', 'Directions you look up will appear here.', '<a class="btn btn-gold" href="#/directions">Get directions</a>');
         } catch (err) {
             if (token === renderToken) $('#histList').innerHTML = `<div class="form-error">${esc(describe(err))}</div>`;
         }
@@ -1069,7 +1065,7 @@
 
     screens['my-reports'] = async (_, token) => {
         if (!S.user) { go('#/login?next=%23%2Fmy-reports', true); return; }
-        screenEl.innerHTML = `${topbar('Report History', '#/profile')}<div class="page"><div class="list" id="myReps">${spinner}</div></div>`;
+        screenEl.innerHTML = `${topbar('Report history', '#/profile')}<div class="page"><div class="list" id="myReps">${spinner}</div></div>`;
         try {
             const list = await api(`/reports/user/${S.user.userId}`);
             if (token !== renderToken) return;
@@ -1093,7 +1089,7 @@
                 <p>CIT-U Campus Navigation</p>
             </div>
             <div class="login-card">
-                <h2>Sign In</h2>
+                <h2>Sign in</h2>
                 <p>Use your CampusPath account. Administrators sign in here too.</p>
                 <form id="loginForm" novalidate>
                     <div class="field"><label for="email">Email</label><input class="input" id="email" type="email" autocomplete="username" inputmode="email" placeholder="name@cit.edu" required></div>
@@ -1113,7 +1109,7 @@
             try {
                 const me = await api('/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) });
                 S.user = me;
-                toast(`Welcome, ${firstName(me.name)}!`, 'success');
+                toast(`Signed in as ${firstName(me.name)}`, 'success');
                 go(next || (isAdmin() ? '#/admin' : '#/home'), true);
             } catch (ex) {
                 err.textContent = ex.status === 401 ? 'Wrong email or password.' : describe(ex);
@@ -1135,8 +1131,8 @@
         if (!requireAdmin()) return;
         screenEl.innerHTML = `
             <div class="admin-head">
-                <div><h1>Admin Dashboard</h1><p>CIT-U CampusPath</p></div>
-                <a class="small-btn" href="#/home">Student App</a>
+                <div><h1>Admin dashboard</h1><p>CIT-U CampusPath</p></div>
+                <a class="small-btn" href="#/home">Student app</a>
             </div>
             <div class="page" style="padding-top:18px" id="adminBody">${spinner}</div>`;
         let summary = { pending: 0 };
@@ -1149,15 +1145,15 @@
         const pending = summary.pending || 0;
         $('#adminBody').innerHTML = `
             <div class="stat-grid">
-                <a class="stat-tile t1" href="#/admin/locations"><strong>${S.locations.length}</strong><span>Total Locations</span></a>
+                <a class="stat-tile t1" href="#/admin/locations"><strong>${S.locations.length}</strong><span>Total locations</span></a>
                 <a class="stat-tile t2" href="#/admin/buildings"><strong>${S.buildings.length}</strong><span>Buildings</span></a>
                 <a class="stat-tile t3" href="#/admin/rooms"><strong>${S.rooms.length}</strong><span>Rooms</span></a>
-                <a class="stat-tile t4" href="#/admin/reports?status=PENDING"><strong>${pending}</strong><span>Pending Reports</span></a>
+                <a class="stat-tile t4" href="#/admin/reports?status=PENDING"><strong>${pending}</strong><span>Pending reports</span></a>
             </div>
             <section class="section">
-                <div class="section-head"><h2 class="section-title">Quick Actions</h2></div>
+                <div class="section-head"><h2 class="section-title">Quick actions</h2></div>
                 <div class="list">
-                    <a class="list-item" href="#/admin/locations"><span class="icon-box cat-building">${icon('grid')}</span><span class="grow"><span class="title">Manage Locations</span><span class="sub">Add, edit, or remove campus locations</span></span><span class="chev">${icon('chev')}</span></a>
+                    <a class="list-item" href="#/admin/locations"><span class="icon-box cat-building">${icon('grid')}</span><span class="grow"><span class="title">Manage locations</span><span class="sub">Add, edit, or remove campus locations</span></span><span class="chev">${icon('chev')}</span></a>
                     <a class="list-item" href="#/admin/buildings"><span class="icon-box cat-office">${icon('building')}</span><span class="grow"><span class="title">Buildings</span><span class="sub">Building names, descriptions and map links</span></span><span class="chev">${icon('chev')}</span></a>
                     <a class="list-item" href="#/admin/rooms"><span class="icon-box cat-classroom">${icon('door')}</span><span class="grow"><span class="title">Floors &amp; Rooms</span><span class="sub">Classrooms, labs and offices on each floor</span></span><span class="chev">${icon('chev')}</span></a>
                     <a class="list-item" href="#/admin/reports"><span class="icon-box cat-department badge-dot">${icon('flag')}${pending ? `<b>${pending}</b>` : ''}</span><span class="grow"><span class="title">Reports</span><span class="sub">${pending} pending report${pending === 1 ? '' : 's'} to review</span></span><span class="chev">${icon('chev')}</span></a>
@@ -1170,7 +1166,7 @@
         await loadData();
         if (token !== renderToken) return;
         screenEl.innerHTML = `
-            ${topbar('Manage Locations', '#/admin')}
+            ${topbar('Manage locations', '#/admin')}
             <div class="page" style="padding-bottom:90px">
                 <div class="searchbox">${icon('search')}<input id="locFilter" type="search" placeholder="Filter locations" aria-label="Filter locations" value="${esc(query.get('q') || '')}"></div>
                 <div class="list section" id="adminLocList"></div>
@@ -1192,13 +1188,13 @@
         const isNew = parts[0] === 'new';
         const loc = isNew ? null : S.locations.find(l => String(l.locationId) === parts[0]);
         if (!isNew && !loc) {
-            screenEl.innerHTML = `${topbar('Edit Location', '#/admin/locations')}${emptyState('search', 'Location not found', 'It may have been deleted.')}`;
+            screenEl.innerHTML = `${topbar('Edit location', '#/admin/locations')}${emptyState('search', 'Location not found', 'It may have been deleted.')}`;
             return;
         }
         const types = ['Building', 'Classroom', 'Department', 'Office', 'Facility'];
         const currentType = loc?.type && !types.includes(loc.type) ? [loc.type, ...types] : types;
         screenEl.innerHTML = `
-            ${topbar(isNew ? 'Add Location' : 'Edit Location', '#/admin/locations')}
+            ${topbar(isNew ? 'Add location' : 'Edit location', '#/admin/locations')}
             <div class="page">
                 <form id="locForm" novalidate>
                     <div class="field"><label for="locType">Category</label>
@@ -1206,7 +1202,7 @@
                             <option value="">Select category</option>
                             ${currentType.map(t => `<option ${loc?.type === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}
                         </select></div>
-                    <div class="field"><label for="locName">Location Name</label><input class="input" id="locName" maxlength="255" value="${esc(loc?.name || '')}" placeholder="e.g. NGE BLDG" required></div>
+                    <div class="field"><label for="locName">Location name</label><input class="input" id="locName" maxlength="255" value="${esc(loc?.name || '')}" placeholder="e.g. NGE BLDG" required></div>
                     <div class="field"><label for="locMap">Building on the map</label>
                         <select class="select" id="locMap">
                             <option value="">Not on the map</option>
@@ -1215,7 +1211,7 @@
                     <div class="field"><label for="locDesc">Description</label><textarea class="textarea" id="locDesc" maxlength="255" placeholder="What is here, which building or floor…">${esc(loc?.description || '')}</textarea></div>
                     <div id="locError" class="form-error" hidden></div>
                     <div class="btn-row">
-                        <button class="btn btn-gold" type="submit" id="locSave">${isNew ? 'Save Location' : 'Save Changes'}</button>
+                        <button class="btn btn-gold" type="submit" id="locSave">${isNew ? 'Save location' : 'Save changes'}</button>
                         <a class="btn btn-grey" href="#/admin/locations">Cancel</a>
                         ${isNew ? '' : `<button class="btn btn-danger" type="button" id="locDelete">${icon('trash')} Delete Location</button>`}
                     </div>
@@ -1284,7 +1280,7 @@
 
     screens['admin-report'] = async ({ parts }, token) => {
         if (!requireAdmin()) return;
-        screenEl.innerHTML = `${topbar('Report Details', '#/admin/reports')}<div class="page" id="repBody">${spinner}</div>`;
+        screenEl.innerHTML = `${topbar('Report details', '#/admin/reports')}<div class="page" id="repBody">${spinner}</div>`;
         let report;
         try {
             report = await api(`/reports/${encodeURIComponent(parts[0])}`);
@@ -1301,22 +1297,22 @@
         let chosen = (report.status || 'PENDING').toUpperCase();
         $('#repBody').innerHTML = `
             <div class="card info-card">
-                <h3>ISSUE</h3><p class="prose" style="font-weight:600;color:var(--ink)">${esc(p.issue)}</p>
-                <h3>LOCATION</h3><p class="prose">${esc(report.location?.name || '—')}</p>
-                <h3>SUBMITTED BY</h3><p class="prose">${esc(report.user?.name || 'User')} • ${esc(formatDate(report.reportDate))}</p>
-                <h3>DESCRIPTION</h3><p class="prose">${esc(p.text)}</p>
-                ${report.managedBy ? `<h3>HANDLED BY</h3><p class="prose">${esc(report.managedBy.name)}</p>` : ''}
+                <h3>Issue</h3><p class="prose" style="font-weight:600;color:var(--ink)">${esc(p.issue)}</p>
+                <h3>Location</h3><p class="prose">${esc(report.location?.name || '—')}</p>
+                <h3>Submitted by</h3><p class="prose">${esc(report.user?.name || 'User')} • ${esc(formatDate(report.reportDate))}</p>
+                <h3>Description</h3><p class="prose">${esc(p.text)}</p>
+                ${report.managedBy ? `<h3>Handled by</h3><p class="prose">${esc(report.managedBy.name)}</p>` : ''}
             </div>
             <section class="section">
-                <div class="section-head"><h2 class="section-title">Update Status</h2></div>
+                <div class="section-head"><h2 class="section-title">Update status</h2></div>
                 <div class="segmented" role="radiogroup">
                     ${['PENDING', 'REVIEWING', 'RESOLVED'].map(s => `<button type="button" role="radio" data-status="${s}" class="${chosen === s ? 'active' : ''}" aria-checked="${chosen === s}">${s.charAt(0) + s.slice(1).toLowerCase()}</button>`).join('')}
                 </div>
                 <p class="muted" style="margin:10px 0 0">Currently: ${statusChip(report.status)}</p>
             </section>
             <div class="btn-row section">
-                <button class="btn btn-maroon" type="button" id="saveStatus">Update Status</button>
-                ${chosen !== 'RESOLVED' ? '<button class="btn btn-gold" type="button" id="resolveNow">Resolve Report</button>' : ''}
+                <button class="btn btn-maroon" type="button" id="saveStatus">Update status</button>
+                ${chosen !== 'RESOLVED' ? '<button class="btn btn-gold" type="button" id="resolveNow">Resolve report</button>' : ''}
                 ${report.location?.locationId ? `<a class="btn btn-outline" href="#/admin/location/${report.location.locationId}">Edit ${esc(report.location.name)}</a>` : ''}
             </div>`;
         $$('[data-status]').forEach(b => b.addEventListener('click', () => {
@@ -1372,15 +1368,15 @@
         const isNew = parts[0] === 'new';
         const b = isNew ? null : S.buildings.find(x => String(x.buildingId) === parts[0]);
         if (!isNew && !b) {
-            screenEl.innerHTML = `${topbar('Edit Building', '#/admin/buildings')}${emptyState('search', 'Building not found', 'It may have been deleted.')}`;
+            screenEl.innerHTML = `${topbar('Edit building', '#/admin/buildings')}${emptyState('search', 'Building not found', 'It may have been deleted.')}`;
             return;
         }
         const rooms = b ? S.rooms.filter(r => r.building?.buildingId === b.buildingId) : [];
         screenEl.innerHTML = `
-            ${topbar(isNew ? 'Add Building' : 'Edit Building', '#/admin/buildings')}
+            ${topbar(isNew ? 'Add building' : 'Edit building', '#/admin/buildings')}
             <div class="page">
                 <form id="bForm" novalidate>
-                    <div class="field"><label for="bName">Building Name</label><input class="input" id="bName" maxlength="255" value="${esc(b?.buildingName || '')}" placeholder="e.g. NGE BLDG" required></div>
+                    <div class="field"><label for="bName">Building name</label><input class="input" id="bName" maxlength="255" value="${esc(b?.buildingName || '')}" placeholder="e.g. NGE BLDG" required></div>
                     <div class="field"><label for="bDesc">Description</label><textarea class="textarea" id="bDesc" maxlength="255" placeholder="What is inside, how many floors…">${esc(b?.description || '')}</textarea></div>
                     <div class="field"><label for="bLoc">Location on the map</label>
                         <select class="select" id="bLoc">
@@ -1389,7 +1385,7 @@
                         </select></div>
                     <div id="bError" class="form-error" hidden></div>
                     <div class="btn-row">
-                        <button class="btn btn-gold" type="submit" id="bSave">${isNew ? 'Save Building' : 'Save Changes'}</button>
+                        <button class="btn btn-gold" type="submit" id="bSave">${isNew ? 'Save building' : 'Save changes'}</button>
                         ${isNew ? '' : `<a class="btn btn-outline" href="#/admin/rooms?b=${b.buildingId}">${icon('door')} Rooms in this building (${rooms.length})</a>`}
                         <a class="btn btn-grey" href="#/admin/buildings">Cancel</a>
                         ${isNew ? '' : `<button class="btn btn-danger" type="button" id="bDelete">${icon('trash')} Delete Building</button>`}
@@ -1493,14 +1489,14 @@
         const isNew = parts[0] === 'new';
         const room = isNew ? null : S.rooms.find(r => String(r.roomId) === parts[0]);
         if (!isNew && !room) {
-            screenEl.innerHTML = `${topbar('Edit Room', '#/admin/rooms')}${emptyState('search', 'Room not found', 'It may have been deleted.')}`;
+            screenEl.innerHTML = `${topbar('Edit room', '#/admin/rooms')}${emptyState('search', 'Room not found', 'It may have been deleted.')}`;
             return;
         }
         const bId = String(room?.building?.buildingId || query.get('b') || '');
         const floor = Number(room?.floor) || 1;
         const backTo = `#/admin/rooms${bId ? `?b=${bId}` : ''}`;
         screenEl.innerHTML = `
-            ${topbar(isNew ? 'Add Room' : 'Edit Room', backTo)}
+            ${topbar(isNew ? 'Add room' : 'Edit room', backTo)}
             <div class="page">
                 <form id="rForm" novalidate>
                     <div class="field"><label for="rB">Building</label>
@@ -1509,11 +1505,11 @@
                             ${[...S.buildings].sort((a, b) => a.buildingName.localeCompare(b.buildingName)).map(b => `<option value="${b.buildingId}" ${String(b.buildingId) === bId ? 'selected' : ''}>${esc(b.buildingName)}</option>`).join('')}
                         </select></div>
                     <div class="field-row">
-                        <div class="field"><label for="rNum">Room Number</label><input class="input" id="rNum" maxlength="255" value="${esc(room?.roomNumber || '')}" placeholder="e.g. 203" required></div>
+                        <div class="field"><label for="rNum">Room number</label><input class="input" id="rNum" maxlength="255" value="${esc(room?.roomNumber || '')}" placeholder="e.g. 203" required></div>
                         <div class="field"><label for="rFloor">Floor</label>
                             <select class="select" id="rFloor">${Array.from({ length: 8 }, (_, i) => i + 1).map(f => `<option value="${f}" ${f === floor ? 'selected' : ''}>${floorLabel(f)}</option>`).join('')}</select></div>
                     </div>
-                    <div class="field"><label for="rName">Room Name</label><input class="input" id="rName" maxlength="255" value="${esc(room?.roomName || '')}" placeholder="e.g. NGE 203 or IT Lab 2"></div>
+                    <div class="field"><label for="rName">Room name</label><input class="input" id="rName" maxlength="255" value="${esc(room?.roomName || '')}" placeholder="e.g. NGE 203 or IT Lab 2"></div>
                     <div class="field"><label for="rDept">Department</label>
                         <select class="select" id="rDept">
                             <option value="">None</option>
@@ -1521,7 +1517,7 @@
                         </select></div>
                     <div id="rError" class="form-error" hidden></div>
                     <div class="btn-row">
-                        <button class="btn btn-gold" type="submit" id="rSave">${isNew ? 'Save Room' : 'Save Changes'}</button>
+                        <button class="btn btn-gold" type="submit" id="rSave">${isNew ? 'Save room' : 'Save changes'}</button>
                         <a class="btn btn-grey" href="${backTo}">Cancel</a>
                         ${isNew ? '' : `<button class="btn btn-danger" type="button" id="rDelete">${icon('trash')} Delete Room</button>`}
                     </div>
