@@ -34,10 +34,10 @@ window.CampusMap = (() => {
     const BUILDINGS = [
         // North edge (back gate side)
         bldg('maint', 'B40', 'MAINTENANCE', 'Maintenance Areas (B40, B41, B43)', 300, 48, 160, 40, { kind: 'context', subtitle: 'B40 • B41 • B43' }),
-        bldg('annex', 'B39', 'ANNEX', 'Backgate Annex Rooms 101–116', 470, 92, 90, 22, { kind: 'context', subtitle: '' }),
+        bldg('annex', 'B39', 'ANNEX', 'Backgate Annex Rooms 101–116', 470, 92, 90, 22, { subtitle: '' }),
         bldg('athletes', 'B29', 'ATHLETES', 'Athletes’ Quarters', 600, 56, 62, 46, { kind: 'context', subtitle: 'B29' }),
         bldg('backgate', 'B26', 'BACK GATE', 'Back Gate & Parking (B26–B28)', 690, 36, 36, 74, { kind: 'context' }),
-        bldg('elem', 'B13', 'ELEM BLDG', 'Elementary Department Building', 470, 120, 420, 38, { floors: [1, 2, 3] }),
+        bldg('elem', 'B13', 'ELEM BLDG', 'Elementary Department Building', 470, 130, 420, 30, { floors: [1, 2, 3] }),
         bldg('elemoffice', 'B16', 'ELEM OFFICE', 'Elementary Guidance & Office (B15, B16)', 900, 122, 95, 36, { subtitle: 'B15 • B16' }),
         // West strip (along the river)
         bldg('gym', 'B11', 'GYM', 'School Gymnasium', 300, 100, 140, 148, { floors: [1, 2] }),
@@ -73,7 +73,7 @@ window.CampusMap = (() => {
             floors: [1, 2, 3], subtitle: 'B1 • CCS • Dept. of IT',
             style: { roof: '#991b1b', wallFront: '#7f1d1d', wallSide: '#5c0000', textColor: '#ffffff' }
         }),
-        bldg('gate', 'B22', 'GATE', 'Main Gate (Front Gate Guard House)', 1050, 850, 34, 24, { kind: 'context', subtitle: '' })
+        bldg('gate', 'B22', 'GATE', 'Front Gate (Main Entrance)', 968, 882, 34, 22, { kind: 'context', subtitle: '' })
     ];
 
     // ------------------------------------------------------------------
@@ -102,8 +102,10 @@ window.CampusMap = (() => {
         jE1: { x: 915, y: 742, label: 'the east walkway' },
         jE2: { x: 915, y: 578, label: 'the east walkway' },
         jE3: { x: 915, y: 450, label: 'the east walkway' },
+        jNW: { x: 455, y: 117, label: 'the back gate road' },
+        jNW2: { x: 455, y: 168, label: 'the walkway beside the gym' },
         // building doors
-        gate: { x: 1065, y: 895 }, nge: { x: 985, y: 876 }, satcanteen: { x: 455, y: 876 },
+        gate: { x: 985, y: 906 }, nge: { x: 985, y: 876 }, satcanteen: { x: 455, y: 876 },
         allied: { x: 405, y: 760 }, chem: { x: 405, y: 547 }, mech: { x: 405, y: 437 }, mining: { x: 405, y: 340 },
         pe: { x: 405, y: 282 }, gym: { x: 405, y: 258 },
         hscanteen: { x: 490, y: 206 }, dressing: { x: 490, y: 282 }, sal: { x: 490, y: 510 }, lecture: { x: 490, y: 612 },
@@ -111,7 +113,8 @@ window.CampusMap = (() => {
         pavilion: { x: 600, y: 450 }, gphyslab: { x: 620, y: 578 }, trooms: { x: 760, y: 578 },
         lrac: { x: 610, y: 742 }, rtl: { x: 790, y: 742 },
         elemcenter: { x: 655, y: 168 }, elem: { x: 700, y: 168 }, elemcanteen: { x: 825, y: 168 }, elemoffice: { x: 950, y: 168 },
-        foodlab: { x: 915, y: 258 }, gle: { x: 915, y: 530 }
+        foodlab: { x: 915, y: 258 }, gle: { x: 915, y: 530 },
+        annex: { x: 515, y: 117 }, athletes: { x: 631, y: 117 }, backgate: { x: 708, y: 117 }
     };
 
     // Each line is one straight stretch of walkway, listed node by node
@@ -126,7 +129,8 @@ window.CampusMap = (() => {
         ['jB5', 'lrac', 'jM1', 'rtl', 'jE1'],
         ['elem', 'jQ1', 'jQ2', 'jM2'],                                                          // quadrangle
         ['jE4', 'foodlab', 'acad', 'jE3', 'gle', 'jE2', 'jE1', 'jSE'],                          // east
-        ['jSA', 'satcanteen', 'jSW', 'jSM', 'jSE', 'nge', 'gate']                               // south / front
+        ['jSA', 'satcanteen', 'jSW', 'jSM', 'jSE', 'nge', 'gate'],                              // south / front gate
+        ['backgate', 'athletes', 'annex', 'jNW', 'jNW2', 'jN2']                                 // back gate area
     ];
 
     const GRAPH_EDGES = {};

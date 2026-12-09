@@ -82,6 +82,8 @@ public final class MapKeys {
         if (n.contains("gym")) return "gym";
         if (text.contains("rtl building")) return "rtl";
         if (text.contains("nge building")) return "nge";
+        if (n.contains("annex")) return "annex";
+        if (n.contains("back gate") || n.contains("backgate")) return "backgate";
         if (n.contains("gate") || n.contains("entrance")) return "gate";
         return null;
     }

@@ -52,6 +52,32 @@ public class DataSeeder implements ApplicationRunner {
         fixBuildingNames();
         fixBuildingFloors();
         addCampusDirectoryPlaces();
+        addGateAreas();
+    }
+
+    private static final String OLD_GATE_DESC = "B22 - Front gate and guard house on N. Bacalso Avenue";
+
+    /** Front gate (renamed from Main Gate) and the back gate area with the Annex classrooms. Runs once. */
+    private void addGateAreas() {
+        List<Location> all = locationRepository.findAll();
+        for (Location l : all) {
+            if ("Main Gate".equals(l.getName()) && OLD_GATE_DESC.equals(l.getDescription())) {
+                l.setName("Front Gate");
+                l.setDescription("B22 - Front gate (main entrance) on N. Bacalso Avenue, just below the NGE Building");
+            }
+        }
+        if (all.stream().anyMatch(l -> "backgate".equals(l.getMapKey()))) return;
+        locationRepository.save(new Location(null, "Back Gate",
+                "B26 - Back gate and parking, beside the Athletes' Quarters and the Annex", "Facility", "backgate"));
+        Location annex = locationRepository.save(new Location(null, "Backgate Annex",
+                "B39 - Annex classrooms 101 to 116 by the back gate", "Building", "annex"));
+        Building b = buildingRepository.save(new Building(null, "Backgate Annex",
+                "Classroom block by the back gate, Rooms 101 to 116", annex));
+        for (int n = 101; n <= 116; n++) {
+            // shortcut: all on floor 1 with no department, until the real layout is known
+            roomRepository.save(new Room(null, b, null, "ANNEX-" + n, "Annex Room " + n, 1));
+        }
+        log.info("Added the back gate area (Back Gate, Backgate Annex with 16 rooms)");
     }
 
     // Places from the official CIT-U Campus Directory that the first sample data did not have.
@@ -68,7 +94,7 @@ public class DataSeeder implements ApplicationRunner {
             {"Covered Court", "B19 - Covered Court beside the Sports Pavilion", "Facility", "court"},
             {"Lecture Rooms", "B20 - Lecture Rooms south of the SAL Building", "Building", "lecture"},
             {"PE Dressing Room", "B21 - Physical Education Dressing Room", "Facility", "dressing"},
-            {"Main Gate", "B22 - Front gate and guard house on N. Bacalso Avenue", "Facility", "gate"},
+            {"Front Gate", "B22 - Front gate (main entrance) on N. Bacalso Avenue, just below the NGE Building", "Facility", "gate"},
             {"Food Innovation Center", "B23 - Food Innovation Center beside the Main Canteen", "Facility", "foodlab"},
             {"High School Canteen", "B24 - High School Canteen beside the Gymnasium", "Facility", "hscanteen"},
             {"Elementary Canteen", "B38 - Elementary Canteen", "Facility", "elemcanteen"},
